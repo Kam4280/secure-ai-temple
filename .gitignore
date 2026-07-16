@@ -1,0 +1,29 @@
+# --- Terraform State Guardrails ---
+**/.terraform/
+**/.terraform.lock.hcl
+**/*.tfstate
+**/*.tfstate.backup
+**/*.tfstate.lock.info
+**/*.tfvars
+**/*.tfvars.json
+
+# --- Go Build Artifacts (App Layer) ---
+**/app/app
+**/app/secure-app
+**/*.exe
+**/*.exe_usr
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.test
+**/*.out
+
+# --- Environment & Secret Isolation ---
+**/.env
+**/.envrc
+**/secrets.env
+**/*.pem
+**/*.key
+**/*.json
+!**/manifests/*.yaml # Allow K8s manifests, block potential GCP service account JSON keys
+!**/terraform/*.tf    # Allow Terraform files
